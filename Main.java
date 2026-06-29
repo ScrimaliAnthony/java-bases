@@ -1,40 +1,29 @@
-import java.util.ArrayList;
-
 public class Main {
     
     public static void main(String[] args) {
-        ArrayList<Person> people = new ArrayList<>();
+        PersonDirectory personDirectory = new PersonDirectory();
 
-        people.add(new Person("Anthony", 21));
-        people.add(new Person("Axel", 31));
-        people.add(new Person("Andre", 51));
+        personDirectory.addPerson(new Person("Anthony", 21));
+        personDirectory.addPerson(new Person("Axel", 31));
+        personDirectory.addPerson(new Person("Andre", 51));
+        
+        String[] messages = personDirectory.messages();
+        printLines(messages);
 
-        displayPeople(people);
-
-        Person foundPerson = findPersonByName(people, "coucou");
+        Person foundPerson = personDirectory.findPersonByName("Anthony");
         if (foundPerson != null) {
             foundPerson.celebrateBirthday();
         } else {
             System.out.println("Person not found");
         }
-
-        displayPeople(people);
+                
+        messages = personDirectory.messages();
+        printLines(messages);
     }
 
-    private static void displayPeople(ArrayList<Person> people) {
-        for (Person person : people) {
-            String message = person.getAgeMessage();
-            System.out.println(message);
+    private static void printLines(String[] lines) {
+        for (String line : lines) {
+            System.out.println(line);
         }
-    }
-
-    private static Person findPersonByName(ArrayList<Person> people, String searchingName) {
-        for (Person person : people) {
-            if (person.getName().equals(searchingName)) {
-                return person;
-            }
-        }
-
-        return null;
     }
 }
